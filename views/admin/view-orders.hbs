@@ -1,12 +1,8 @@
 <section class="container mt-4">
-
-  <!-- HEADER -->
   <div class="mb-4">
     <h3 class="fw-bold"> Orders Management</h3>
     <p class="text-muted">Manage and update customer orders</p>
   </div>
-
-  <!-- TABLE CARD -->
   <div class="card shadow border-0">
     <div class="card-body">
 
@@ -73,14 +69,10 @@
               </td>
 
               <td class="text-center">
-
-                <!-- VIEW PRODUCTS -->
                 <a href="/admin/view-order-products/{{this._id}}"
                    class="btn btn-sm btn-outline-dark mb-1">
                    View
                 </a>
-
-                <!-- STATUS CHANGE FORM -->
                 <form action="/admin/change-status" method="POST">
                   <input type="hidden" name="orderId" value="{{this._id}}">
 

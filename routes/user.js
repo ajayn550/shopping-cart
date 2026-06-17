@@ -9,7 +9,7 @@ const verifyLogin=(req,res,next)=>{
     if(req.session.userloggedIn){
       next()
     }else{
-      req.session.returnTo = req.originalUrl; // save intended URL
+      req.session.returnTo = req.originalUrl; 
       res.redirect('/login')
     }
   }
@@ -47,18 +47,21 @@ router.get('/', async function(req, res, next) {
     })
   })
   router.post('/login',(req,res)=>{
-    userHelpers.doLogin(req.body).then((response)=>{
-      if(response.status){
-        
-        req.session.user=response.user
-        req.session.userloggedIn=true
-         res.redirect('/')
-      }else{
-        req.session.userloginErr="Invalid username or password";
-        res.redirect('/login')
-      }
-    })
+  userHelpers.doLogin(req.body).then((response)=>{
+    if(response.status){
+      req.session.user = response.user
+      req.session.userloggedIn = true
+
+      let redirectTo = req.session.returnTo || '/'
+      req.session.returnTo = null
+      res.redirect(redirectTo)
+
+    } else {
+      req.session.userloginErr="Invalid username or password";
+      res.redirect('/login')
+    }
   })
+})
   router.get('/logout',(req,res)=>{
     req.session.user=null
     req.session.userloggedIn=false                                   
@@ -77,12 +80,14 @@ console.log("TOTAL VALUE FROM DB:", totalValue)
     totalValue
   })
 })
-  router.get('/add-to-cart/:id',verifyLogin,(req,res)=>{
-    console.log("api call");
-    userHelpers.addToCart(req.params.id,req.session.user._id).then(()=>{
-      res.json({status:true})
-    })
+  router.get('/add-to-cart/:id', (req, res) => {
+  if (!req.session.userloggedIn) {
+    return res.json({ status: false, notLoggedIn: true })
+  }
+  userHelpers.addToCart(req.params.id, req.session.user._id).then(() => {
+    res.json({ status: true })
   })
+})
 router.post('/change-product-quantity', verifyLogin, async (req, res) => {
   if (!req.session.user) {
     return res.status(401).json({ status: false, message: "User not logged in" })

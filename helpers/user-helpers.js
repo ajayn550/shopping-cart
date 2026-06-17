@@ -263,7 +263,7 @@ removeCartProduct: (details) => {
     getCartProductList:(userId)=>{
         return new Promise(async(resolve,reject)=>{
             if (!userId || !objectId.isValid(userId)) {
-                console.log("❌ Invalid userId:", userId)
+                console.log(" Invalid userId:", userId)
                 return resolve([])   // prevent crash
             }
 

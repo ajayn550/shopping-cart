@@ -2,8 +2,6 @@
   <div class="container mt-5">
     <form action="/place-order" method="POST" id="checkout-form">
       <div class="row">
-
-        <!-- LEFT SIDE -->
         <div class="col-md-6">
           <h2 class="mb-3 text-primary">Enter Delivery Details</h2>
 
@@ -18,8 +16,6 @@
 
           <input type="text" name="userId" value="{{user._id}}" hidden>
         </div>
-
-        <!-- RIGHT SIDE -->
         <div class="col-md-4">
           <div class="container mt-5 checkout p-4">
 
@@ -75,7 +71,7 @@
     "currency": "INR",
     "name": "ShopSphere", //your business name
     "description": "Test Transaction",
-    //"image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqIl9auLiVKb1VNEW2VoaRsT_JB_OgHmaYAA&s",
+    "image": "http://localhost:3000/images/ShopSphere-logo.png",
     "order_id": order.id, //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
     "handler": function (response){
         

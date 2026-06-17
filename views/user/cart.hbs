@@ -9,8 +9,6 @@
 <section class="container mt-5">
 
   <div class="row">
-
-    <!-- 🛒 CART ITEMS -->
     <div class="col-lg-8">
 
       <h3 class="mb-4 fw-bold">🛒 Your Cart</h3>
@@ -18,16 +16,12 @@
       {{#each products}}
       <div class="card mb-3 shadow-sm border-0 rounded-4">
         <div class="row g-0 align-items-center">
-
-          <!-- 📸 IMAGE -->
           <div class="col-md-3 text-center">
             <img src="/product-images/{{this.product._id}}.png"
                  class="img-fluid p-3"
                  style="height:120px; object-fit:contain;"
                  onerror="this.onerror=null; this.src='/images/default.png';">
           </div>
-
-          <!-- 📦 DETAILS -->
           <div class="col-md-5">
             <div class="card-body">
               <h5 class="card-title fw-semibold">{{this.product.Name}}</h5>
@@ -35,8 +29,6 @@
               <h6 class="text-success">₹{{this.product.Price}}</h6>
             </div>
           </div>
-
-          <!-- ➕➖ QUANTITY -->
           <div class="col-md-2 text-center">
             <div class="d-flex justify-content-center align-items-center">
 
@@ -56,8 +48,6 @@
 
             </div>
           </div>
-
-          <!-- ❌ REMOVE -->
           <button class="btn btn-sm btn-outline-danger px-2 py-1"
   onclick="removeProduct('{{this._id}}','{{this.product._id}}','{{this.product.Name}}')"
   style="font-size:12px; border-radius:6px;">
@@ -70,7 +60,6 @@
 
     </div>
 
-    <!-- 💰 SUMMARY -->
     <div class="col-lg-4">
 
 <div class="card mb-3 shadow border-0 rounded-4 p-2 cart-card">
@@ -175,8 +164,6 @@
                     alert(proName + " removed from cart")
 
                     location.reload() // refresh cart page
-
-                    // 🔥 update navbar count
                     document.getElementById('cart-count').innerText = response.cartCount
                 }
             })

@@ -81,18 +81,13 @@ router.get('/edit-product/:id',verifyAdmin,async(req,res)=>{
 router.post('/edit-product/:id', verifyAdmin, async (req, res) => {
   try {
     let id = req.params.id;
-
-    // ✅ Update product first
     await productHelpers.updateProduct(id, req.body);
 
-    // ✅ Then handle image (if exists)
     if (req.files && req.files.Image) {
       let image = req.files.Image;
 
       await image.mv('./public/product-images/' + id + '.png');
     }
-
-    // ✅ Send response ONLY ONCE at the end
     res.redirect('/admin');
 
   } catch (err) {
@@ -121,7 +116,7 @@ router.get('/search', async (req, res) => {
 router.get('/view-order-products/:id', verifyAdmin, async (req, res) => {
   let products = await userHelpers.getOrderProducts(req.params.id)
   
-  console.log("ADMIN VIEW PRODUCTS:", products) // debug
+  console.log("ADMIN VIEW PRODUCTS:", products) 
 
   res.render('admin/view-order-products', {
     admin: true,

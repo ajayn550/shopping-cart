@@ -1,12 +1,10 @@
 <section class="container mt-5">
-
-  <!-- HEADER -->
   <div class="mb-4">
-    <h3 class="fw-bold"> Add New Product</h3>
+    <h3 class="fw-bold">
+         Add New Product</h3>
     <p class="text-muted">Fill in the product details</p>
   </div>
 
-  <!-- FORM CARD -->
   <div class="card shadow border-0">
     <div class="card-body p-4">
 
@@ -14,7 +12,6 @@
 
         <div class="row">
 
-          <!-- LEFT SIDE -->
           <div class="col-md-6">
 
             <div class="mb-3">
@@ -39,12 +36,10 @@
 
           </div>
 
-          <!-- RIGHT SIDE -->
           <div class="col-md-6 text-center">
 
             <label class="form-label d-block">Product Image</label>
 
-            <!-- IMAGE PREVIEW -->
             <img id="imgView" src="https://via.placeholder.com/200"
                  class="add-product-img mb-3">
 
@@ -55,11 +50,8 @@
 
         </div>
 
-        <!-- BUTTON -->
         <div class="text-end mt-4">
-          <button type="submit" class="btn btn-dark px-4">
-            Add Product
-          </button>
+          <button type="submit" class="btn btn-dark px-4">Add Product</button>
         </div>
 
       </form>
@@ -69,7 +61,6 @@
 
 </section>
 
-<!-- IMAGE PREVIEW SCRIPT -->
 <script>
   function viewImage(event) {
     document.getElementById('imgView').src = URL.createObjectURL(event.target.files[0]);

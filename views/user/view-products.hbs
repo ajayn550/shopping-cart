@@ -16,19 +16,16 @@
       <div class="col-md-3 col-sm-6 mb-4">
         <div class="card product-card h-100 shadow-sm">
 
-          <!-- 📸 IMAGE -->
           <img src="/product-images/{{this._id}}.png" class="card-img-top p-3"
                style="height:200px; object-fit:contain;"
                onerror="this.src='/images/default.png'">
 
-          <!-- 📦 DETAILS -->
           <div class="card-body text-center">
             <h5 class="card-title">{{this.Name}}</h5>
             <p class="text-muted small">{{this.Category}}</p>
             <h6 class="text-success">₹{{this.Price}}</h6>
           </div>
 
-          <!-- 🛒 BUTTON -->
           <div class="card-footer bg-white border-0 text-center">
             <button onclick="addToCart('{{this._id}}')" class="btn btn-dark w-100">
               Add to Cart
@@ -43,7 +40,6 @@
   </div>
 </section>
 
-<!-- 🎨 CUSTOM STYLE -->
 <style>
 .product-card {
   transition: all 0.3s ease;
@@ -64,7 +60,6 @@
 }
 </style>
 
-<!-- ⚡ ADD TO CART FUNCTION -->
 <script>
 function addToCart(proId){
   fetch('/add-to-cart/'+proId)

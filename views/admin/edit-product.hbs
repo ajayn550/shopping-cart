@@ -1,20 +1,14 @@
 <section class="container mt-5">
-
-  <!-- HEADER -->
   <div class="mb-4">
     <h3 class="fw-bold">Edit Product</h3>
     <p class="text-muted">Update product details below</p>
   </div>
-
-  <!-- FORM CARD -->
   <div class="card shadow border-0">
     <div class="card-body p-4">
 
       <form action="/admin/edit-product/{{product._id}}" method="POST" enctype="multipart/form-data">
 
         <div class="row">
-
-          <!-- LEFT SIDE -->
           <div class="col-md-6">
 
             <div class="mb-3">
@@ -41,8 +35,6 @@
             </div>
 
           </div>
-
-          <!-- RIGHT SIDE -->
           <div class="col-md-6 text-center">
 
             <label class="form-label d-block">Product Image</label>
@@ -58,7 +50,6 @@
 
         </div>
 
-        <!-- BUTTON -->
         <div class="text-end mt-4">
           <button type="submit" class="btn btn-dark px-4">
             Update Product
@@ -72,7 +63,6 @@
 
 </section>
 
-<!-- IMAGE PREVIEW SCRIPT -->
 <script>
   function viewImage(event) {
     document.getElementById('imgView').src = URL.createObjectURL(event.target.files[0]);

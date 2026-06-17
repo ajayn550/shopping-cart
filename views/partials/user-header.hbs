@@ -2,21 +2,15 @@
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
     <div class="container-fluid">
 
-      <!-- 🟣 LOGO -->
       <a class="navbar-brand fw-bold fs-4 text-info" href="/">
         🛍 ShopSphere
       </a>
-
-      <!-- 📱 MOBILE BUTTON -->
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
         data-bs-target="#navbarContent">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- 🔽 NAV CONTENT -->
       <div class="collapse navbar-collapse" id="navbarContent">
-
-        <!-- 🔗 LEFT MENU -->
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
           <li class="nav-item">
@@ -39,8 +33,6 @@
           {{/if}}
 
         </ul>
-
-        <!-- 🔍 SEARCH BAR -->
         <form action="/search" method="get" class="d-flex mx-auto" style="width: 40%;">
           <input class="form-control me-2 rounded-pill px-3"
             type="search" name="query"
@@ -51,7 +43,6 @@
           </button>
         </form>
 
-        <!-- 👤 ACCOUNT -->
         <div class="dropdown ms-3">
           <button class="btn btn-outline-light dropdown-toggle"
             data-bs-toggle="dropdown">
@@ -82,7 +73,6 @@
   </nav>
 </header>
 
-<!-- 🎨 EXTRA STYLING -->
 <style>
 .navbar {
   background: linear-gradient(90deg, #141e30, #243b55);
@@ -122,5 +112,3 @@
 }
 </style>
 
-<!-- BOOTSTRAP -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
