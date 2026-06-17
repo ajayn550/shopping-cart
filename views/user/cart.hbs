@@ -1,0 +1,205 @@
+{{!-- {{#if products.length}}
+  <!-- your cart UI -->
+{{else}}
+  <div class="text-center mt-5 align-center">
+    <h3>Your cart is empty </h3>
+    <a href="/" class="btn btn-primary mt-3">Shop Now</a>
+  </div>
+{{/if}} --}}
+<section class="container mt-5">
+
+  <div class="row">
+
+    <!-- 🛒 CART ITEMS -->
+    <div class="col-lg-8">
+
+      <h3 class="mb-4 fw-bold">🛒 Your Cart</h3>
+
+      {{#each products}}
+      <div class="card mb-3 shadow-sm border-0 rounded-4">
+        <div class="row g-0 align-items-center">
+
+          <!-- 📸 IMAGE -->
+          <div class="col-md-3 text-center">
+            <img src="/product-images/{{this.product._id}}.png"
+                 class="img-fluid p-3"
+                 style="height:120px; object-fit:contain;"
+                 onerror="this.onerror=null; this.src='/images/default.png';">
+          </div>
+
+          <!-- 📦 DETAILS -->
+          <div class="col-md-5">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">{{this.product.Name}}</h5>
+              <p class="text-muted mb-1">{{this.product.Category}}</p>
+              <h6 class="text-success">₹{{this.product.Price}}</h6>
+            </div>
+          </div>
+
+          <!-- ➕➖ QUANTITY -->
+          <div class="col-md-2 text-center">
+            <div class="d-flex justify-content-center align-items-center">
+
+              <button class="btn btn-outline-dark btn-sm"
+                onclick="changeQuantity('{{this._id}}','{{this.product._id}}','{{../user._id}}',-1)">
+                −
+              </button>
+
+              <span class="mx-3 fw-bold" id="qty-{{this.product._id}}">
+                {{this.quantity}}
+              </span>
+
+              <button class="btn btn-outline-dark btn-sm"
+                onclick="changeQuantity('{{this._id}}','{{this.product._id}}','{{../user._id}}',1)">
+                +
+              </button>
+
+            </div>
+          </div>
+
+          <!-- ❌ REMOVE -->
+          <button class="btn btn-sm btn-outline-danger px-2 py-1"
+  onclick="removeProduct('{{this._id}}','{{this.product._id}}','{{this.product.Name}}')"
+  style="font-size:12px; border-radius:6px;">
+  Remove
+</button>
+
+        </div>
+      </div>
+      {{/each}}
+
+    </div>
+
+    <!-- 💰 SUMMARY -->
+    <div class="col-lg-4">
+
+<div class="card mb-3 shadow border-0 rounded-4 p-2 cart-card">
+        <h4 class="fw-bold mb-3">💳 Order Summary</h4>
+
+        <hr>
+
+        <div class="d-flex justify-content-between mb-2">
+          <span>Total Items</span>
+          <span>{{products.length}}</span>
+        </div>
+
+        <div class="d-flex justify-content-between mb-3">
+          <span class="fw-semibold">Total Price</span>
+          <span class="fw-bold text-success" id="total">₹{{totalValue}}</span>
+        </div>
+
+        <hr>
+
+        <a href="/place-order" class="btn btn-dark w-100 rounded-pill mt-3">
+          Proceed to Checkout 
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<script>
+    function changeQuantity(cartId, proId, userId, count, btn) {
+
+        let qtySpan = document.getElementById('qty-' + proId)
+        let currentQty = parseInt(qtySpan.innerText)
+
+        if (currentQty === 1 && count === -1) {
+            alert("Use remove button to delete item")
+            return
+        }
+
+        $.ajax({
+            url: '/change-product-quantity',
+            method: 'post',
+            data: {
+                user: userId,
+                cart: cartId,
+                product: proId,
+                count: count,
+                quantity: currentQty
+            },
+            success: (response) => {
+
+                if (response.removeProduct) {
+                    location.reload()
+                    return
+                }
+
+                let newQty = currentQty + count
+                qtySpan.innerText = newQty
+                let minusBtn = qtySpan.previousElementSibling
+                if (newQty <= 1) {
+                    minusBtn.disabled = true
+                } else {
+                    minusBtn.disabled = false
+                }
+
+                document.getElementById('cart-count').innerText = response.cartCount
+                document.getElementById('total').innerHTML = response.total
+            }
+        })
+    }
+</script>
+<script>
+    window.onload = () => {
+        document.querySelectorAll('[id^="qty-"]').forEach(span => {
+            let qty = parseInt(span.innerText)
+            let minusBtn = span.previousElementSibling
+
+            if (qty <= 1) {
+                minusBtn.disabled = true
+            }
+        })
+    }
+</script>
+<script>
+    function removeProduct(cartId, proId, proName) {
+
+        if (confirm("Are you sure you want to remove " + proName + " ?")) {
+
+            $.ajax({
+                url: '/remove-cart-product',
+                method: 'post',
+                data: {
+                    cart: cartId,
+                    product: proId
+                },
+                success: (response) => {
+
+                    alert(proName + " removed from cart")
+
+                    location.reload() // refresh cart page
+
+                    // 🔥 update navbar count
+                    document.getElementById('cart-count').innerText = response.cartCount
+                }
+            })
+        }
+    }
+</script>
+<style>
+.card {
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+.btn-outline-dark {
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+}
+
+.btn-dark {
+  border-radius: 25px;
+}
+</style>

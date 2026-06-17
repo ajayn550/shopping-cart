@@ -1,0 +1,109 @@
+<section class="container mt-5">
+
+  <!-- HEADER -->
+  <div class="mb-4">
+    <h3 class="fw-bold"> Add New Product</h3>
+    <p class="text-muted">Fill in the product details</p>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="card shadow border-0">
+    <div class="card-body p-4">
+
+      <form action="/admin/add-product" method="POST" enctype="multipart/form-data">
+
+        <div class="row">
+
+          <!-- LEFT SIDE -->
+          <div class="col-md-6">
+
+            <div class="mb-3">
+              <label class="form-label">Product Name</label>
+              <input type="text" name="Name" class="form-control input-custom" placeholder="Enter product name" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Category</label>
+              <input type="text" name="Category" class="form-control input-custom" placeholder="Enter category" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Price</label>
+              <input type="number" name="Price" class="form-control input-custom" placeholder="Enter price" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea name="Description" class="form-control input-custom" rows="4" placeholder="Enter product description"></textarea>
+            </div>
+
+          </div>
+
+          <!-- RIGHT SIDE -->
+          <div class="col-md-6 text-center">
+
+            <label class="form-label d-block">Product Image</label>
+
+            <!-- IMAGE PREVIEW -->
+            <img id="imgView" src="https://via.placeholder.com/200"
+                 class="add-product-img mb-3">
+
+            <input type="file" name="Image" class="form-control input-custom"
+                   onchange="viewImage(event)" required>
+
+          </div>
+
+        </div>
+
+        <!-- BUTTON -->
+        <div class="text-end mt-4">
+          <button type="submit" class="btn btn-dark px-4">
+            Add Product
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- IMAGE PREVIEW SCRIPT -->
+<script>
+  function viewImage(event) {
+    document.getElementById('imgView').src = URL.createObjectURL(event.target.files[0]);
+  }
+</script>
+<style>
+    .input-custom {
+  border: 2px solid #000 !important;
+  border-radius: 8px;
+  padding: 10px;
+  transition: 0.3s;
+  box-shadow: none !important;
+}
+
+.input-custom:focus {
+  border-color: #f8d210 !important;
+  box-shadow: 0 0 0 2px rgba(248, 210, 16, 0.2);
+}
+
+.add-product-img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border: 2px dashed #999;
+  border-radius: 12px;
+  padding: 10px;
+  background: #f9f9f9;
+}
+
+.card {
+  border-radius: 14px;
+}
+
+.btn {
+  border-radius: 8px;
+}
+</style>

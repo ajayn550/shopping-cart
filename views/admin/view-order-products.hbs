@@ -1,0 +1,81 @@
+<section>
+<div class="container mt-5">
+  <div class="card shadow-lg border-0">
+    
+    <div class="card-header bg-dark text-white text-center">
+      <h3 class="mb-0">🛒 Order Products</h3>
+    </div>
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+        <table class="table align-middle text-center">
+          
+          <thead class="table-light">
+            <tr>
+              <th>Product</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Quantity</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {{#each products}}
+            <tr class="product-row">
+              
+              <td>
+                <img src="/product-images/{{this.product._id}}.png" 
+                     class="img-fluid rounded shadow-sm"
+                     style="width: 70px; height: 70px; object-fit: cover;">
+              </td>
+
+              <td class="fw-semibold">
+                {{this.product.Name}}
+              </td>
+
+              <td class="text-success fw-bold">
+                ₹{{this.product.Price}}
+              </td>
+
+              <td>
+                <span class="badge bg-secondary px-3 py-2">
+                  {{this.quantity}}
+                </span>
+              </td>
+
+            </tr>
+            {{/each}}
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</section>
+<style>
+    .product-row {
+  transition: all 0.3s ease;
+}
+
+.product-row:hover {
+  background-color: #f8f9fa;
+  transform: scale(1.01);
+}
+
+.card {
+  border-radius: 15px;
+}
+
+.card-header {
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+img {
+  border-radius: 10px;
+}
+</style>

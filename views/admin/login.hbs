@@ -1,0 +1,67 @@
+
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center admin-bg">
+
+  <div class="card shadow-lg border-0 p-4 admin-card" style="width: 380px;">
+
+    <div class="text-center mb-4">
+      <h3 class="fw-bold">🔐 Admin Panel</h3>
+      <p class="text-muted small">Authorized access only</p>
+    </div>
+
+    <form action="/admin/login" method="POST">
+
+      <div class="mb-3">
+        <label class="form-label">Admin Email</label>
+        <input type="email" name="Email" class="form-control admin-input" placeholder="Enter admin email" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="Password" class="form-control admin-input" placeholder="Enter password" required>
+      </div>
+
+      {{#if loginErr}}
+      <p class="text-danger text-center small">Invalid admin credentials</p>
+      {{/if}}
+
+      <button type="submit" class="btn btn-dark w-100 mt-3 admin-btn">
+        Login
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+<style>
+    .admin-bg {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+.admin-card {
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+.admin-input {
+  border-radius: 8px;
+  padding: 10px;
+  border: 1.5px solid #ccc;
+  transition: 0.3s;
+}
+
+.admin-input:focus {
+  border-color: #000;
+  box-shadow: none;
+}
+
+.admin-btn {
+  border-radius: 8px;
+  padding: 10px;
+  transition: 0.3s;
+}
+
+.admin-btn:hover {
+  background-color: #222;
+}
+</style>

@@ -1,0 +1,167 @@
+<section>
+  <div class="container mt-5">
+    <form action="/place-order" method="POST" id="checkout-form">
+      <div class="row">
+
+        <!-- LEFT SIDE -->
+        <div class="col-md-6">
+          <h2 class="mb-3 text-primary">Enter Delivery Details</h2>
+
+          <label for="address" class="fw-bold">Address</label>
+          <input class="form-control mb-3 input-highlight" type="text" id="address" name="address" required>
+
+          <label for="pincode" class="fw-bold">Pincode</label>
+          <input class="form-control mb-3 input-highlight" type="text" id="pincode" name="pincode" required>
+
+          <label for="mobile" class="fw-bold">Mobile</label>
+          <input class="form-control mb-3 input-highlight" type="text" id="mobile" name="mobile" required>
+
+          <input type="text" name="userId" value="{{user._id}}" hidden>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="col-md-4">
+          <div class="container mt-5 checkout p-4">
+
+            <h5 class="mb-3 text-success">Total Amount : ₹{{totalValue}}</h5>
+            <hr>
+
+            <div class="payment">
+              <p class="mb-2 fw-bold"><strong>Payment Method</strong></p>
+
+              <label class="radio-inline">
+                <input type="radio" name="payment-method" value="COD" checked>
+                <span>Cash on Delivery</span>
+              </label>
+
+              <label class="radio-inline mt-2">
+                <input type="radio" name="payment-method" value="ONLINE">
+                <span>Online Payment</span>
+              </label>
+
+              <button class="btn btn-primary w-100 mt-4 btn-lg" type="submit">
+                Checkout
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</section>
+<script>
+    $("#checkout-form").submit((e)=>{
+        e.preventDefault()
+        $.ajax({
+            url:'/place-order',
+            method:'post',
+            data:$('#checkout-form').serialize(),
+            success:(response)=>{
+                console.log(response)
+                if(response.codSuccess){
+                    location.href='/order-success'
+                }else{
+                    razorpayPayment(response)
+                }
+            }
+        })
+    })
+    function razorpayPayment(order){
+    var options = {
+    "key": "rzp_test_T12fy5TXy34sRV", // Enter the Key ID generated from the Dashboard
+    "amount": order.amount, // Amount is in currency subunits.
+    "currency": "INR",
+    "name": "ShopSphere", //your business name
+    "description": "Test Transaction",
+    //"image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqIl9auLiVKb1VNEW2VoaRsT_JB_OgHmaYAA&s",
+    "order_id": order.id, //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
+    "handler": function (response){
+        
+        verifyPayment(response,order)
+    },
+    "prefill": { //We recommend using the prefill parameter to auto-fill customer's contact information, especially their phone number
+        "name": "Gaurav Kumar", //your customer's name
+        "email": "gaurav.kumar@example.com", 
+        "contact": "+919876543210"  //Provide the customer's phone number for better conversion rates 
+    },
+    "notes": {
+        "address": "Razorpay Corporate Office"
+    },
+    "theme": {
+        "color": "#3399cc"
+    }
+};
+    var rzp1 = new Razorpay(options);
+    rzp1.open();
+
+    }
+    function verifyPayment(payment,order){
+        $.ajax({
+            url:'/verify-payment',
+            data:{
+                payment,
+                order,
+                orderId:order.receipt
+            },
+            method:'post',
+            success:(response)=>{
+                if(response.status){
+                     location.href='/order-success'
+                }else{
+                    alert("Payment failed")
+                }
+            }
+        })
+    }
+</script>
+
+<style>
+  /* INPUT STYLING */
+  .input-highlight {
+    border: 2px solid #007bff; /* bold blue border */
+    border-radius: 6px;
+    padding: 10px;
+    transition: all 0.3s ease;
+  }
+  .input-highlight:focus {
+    border-color: #28a745; /* green when focused */
+    box-shadow: 0 0 8px rgba(40, 167, 69, 0.5);
+  }
+
+  /* RADIO BUTTON */
+  input[type=radio] {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+  }
+  label.radio-inline {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  /* CHECKOUT BOX */
+  .checkout {
+    border: 2px solid #007bff;
+    border-radius: 10px;
+    background: #fdfdfd;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  /* BUTTON */
+  .btn-primary {
+    border-radius: 8px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .checkout {
+      margin-top: 20px;
+    }
+  }
+</style>

@@ -1,0 +1,126 @@
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+
+      <!-- 🟣 LOGO -->
+      <a class="navbar-brand fw-bold fs-4 text-info" href="/">
+        🛍 ShopSphere
+      </a>
+
+      <!-- 📱 MOBILE BUTTON -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- 🔽 NAV CONTENT -->
+      <div class="collapse navbar-collapse" id="navbarContent">
+
+        <!-- 🔗 LEFT MENU -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="/">🏠 Products</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/cart">
+              🛒 Cart 
+              <span class="badge bg-warning text-dark" id="cart-count">
+                {{cartCount}}
+              </span>
+            </a>
+          </li>
+
+          {{#if user}}
+          <li class="nav-item">
+            <a class="nav-link" href="/orders">📦 Orders</a>
+          </li>
+          {{/if}}
+
+        </ul>
+
+        <!-- 🔍 SEARCH BAR -->
+        <form action="/search" method="get" class="d-flex mx-auto" style="width: 40%;">
+          <input class="form-control me-2 rounded-pill px-3"
+            type="search" name="query"
+            placeholder="Search products in ShopSphere..."
+            required>
+          <button class="btn btn-info rounded-pill px-4">
+            Search
+          </button>
+        </form>
+
+        <!-- 👤 ACCOUNT -->
+        <div class="dropdown ms-3">
+          <button class="btn btn-outline-light dropdown-toggle"
+            data-bs-toggle="dropdown">
+
+            {{#if user}}
+              👋 {{user.Name}}
+            {{else}}
+              👤 Account
+            {{/if}}
+
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+
+            {{#if user}}
+              <li><a class="dropdown-item" href="/orders">📦 My Orders</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="/logout">🚪 Logout</a></li>
+            {{else}}
+              <li><a class="dropdown-item" href="/login">🔑 Login</a></li>
+            {{/if}}
+
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- 🎨 EXTRA STYLING -->
+<style>
+.navbar {
+  background: linear-gradient(90deg, #141e30, #243b55);
+}
+
+.navbar-brand {
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: #00d4ff !important;
+}
+
+.form-control {
+  border: none;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+}
+
+.btn-info {
+  background-color: #00d4ff;
+  border: none;
+}
+
+.btn-info:hover {
+  background-color: #00b8e6;
+}
+
+.badge {
+  font-size: 0.75rem;
+}
+</style>
+
+<!-- BOOTSTRAP -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

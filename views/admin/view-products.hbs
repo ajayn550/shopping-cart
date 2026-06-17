@@ -1,0 +1,108 @@
+<link rel="stylesheet" href="/stylesheets/style.css">
+<section class="container mt-4">
+
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold"> Product Management</h3>
+    <a href="/admin/add-product" class="btn btn-dark">
+      + Add Product
+    </a>
+  </div>
+
+  <!-- TABLE CARD -->
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+          <thead class="table-dark">
+            <tr>
+              <th>No</th>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            {{#each products}}
+            <tr>
+
+              <td>{{inc @index}}</td>
+
+              <td>
+                <img src="/product-images/{{this._id}}.png"
+                     class="product-img">
+              </td>
+
+              <td class="fw-semibold">{{this.Name}}</td>
+
+              <td>
+                <span class="badge bg-secondary">
+                  {{this.Category}}
+                </span>
+              </td>
+
+              <td class="text-success fw-bold">
+                ₹ {{this.Price}}
+              </td>
+
+              <td class="text-center">
+
+                <a href="/admin/edit-product/{{this._id}}"
+                   class="btn btn-sm btn-outline-primary me-2">
+                   Edit
+                </a>
+
+                <a href="/admin/delete-product/{{this._id}}"
+                   class="btn btn-sm btn-outline-danger"
+                   onclick="return confirm('Delete this product?')">
+                   Delete
+                </a>
+
+              </td>
+
+            </tr>
+            {{/each}}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>
+<script>
+    $(function(){
+        $('#productsTable').DataTable();
+    });
+</script>
+<style>
+    .product-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+.btn {
+  border-radius: 8px;
+}
+</style>

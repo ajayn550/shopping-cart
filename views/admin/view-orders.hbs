@@ -1,0 +1,131 @@
+<section class="container mt-4">
+
+  <!-- HEADER -->
+  <div class="mb-4">
+    <h3 class="fw-bold"> Orders Management</h3>
+    <p class="text-muted">Manage and update customer orders</p>
+  </div>
+
+  <!-- TABLE CARD -->
+  <div class="card shadow border-0">
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+          <thead class="table-dark">
+            <tr>
+              <th>#</th>
+              <th>User</th>
+              <th>Date</th>
+              <th>Address</th>
+              <th>Pincode</th>
+              <th>Mobile</th>
+              <th>Total</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th class="text-center">Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            {{#each orders}}
+            <tr>
+
+              <td>{{inc @index}}</td>
+
+              <td class="fw-semibold">
+                {{this.deliveryDetails.name}}
+              </td>
+
+              <td>{{this.date}}</td>
+
+              <td>
+                <small>
+                  {{this.deliveryDetails.address}}
+                </small>
+              </td>
+
+              <td>{{this.deliveryDetails.pincode}}</td>
+
+              <td>{{this.deliveryDetails.mobile}}</td>
+
+              <td class="text-success fw-bold">
+                ₹ {{this.totalAmount}}
+              </td>
+
+              <td>
+                <span class="badge bg-info text-dark">
+                  {{this.paymentMethod}}
+                </span>
+              </td>
+
+              <td>
+                <span class="badge 
+                  {{#if (eq this.status "Placed")}}bg-warning text-dark{{/if}}
+                  {{#if (eq this.status "Shipped")}}bg-primary{{/if}}
+                  {{#if (eq this.status "Delivered")}}bg-success{{/if}}
+                  {{#if (eq this.status "Cancelled")}}bg-danger{{/if}}">
+                  {{this.status}}
+                </span>
+              </td>
+
+              <td class="text-center">
+
+                <!-- VIEW PRODUCTS -->
+                <a href="/admin/view-order-products/{{this._id}}"
+                   class="btn btn-sm btn-outline-dark mb-1">
+                   View
+                </a>
+
+                <!-- STATUS CHANGE FORM -->
+                <form action="/admin/change-status" method="POST">
+                  <input type="hidden" name="orderId" value="{{this._id}}">
+
+                  <select name="status" class="form-select form-select-sm mt-1" onchange="this.form.submit()">
+
+                    <option selected disabled>Update</option>
+                    <option value="Placed">Placed</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+
+                  </select>
+                </form>
+
+              </td>
+
+            </tr>
+            {{/each}}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>
+<style>
+    .card {
+  border-radius: 14px;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.badge {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.form-select {
+  border-radius: 6px;
+}
+</style>

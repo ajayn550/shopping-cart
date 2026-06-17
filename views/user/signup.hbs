@@ -1,0 +1,74 @@
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light">
+
+  <div class="row shadow-lg rounded overflow-hidden" style="width: 950px;">
+
+    <!-- LEFT SIDE -->
+    <div class="col-md-6 d-none d-md-flex flex-column justify-content-center align-items-center bg-dark text-white p-4">
+      <h2 class="fw-bold mb-3">Join Us 🚀</h2>
+      <p class="text-center">Create an account and start shopping today</p>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="col-md-6 bg-white p-5">
+
+      <h3 class="mb-4 text-center fw-bold">Sign Up</h3>
+
+      <form action="/signup" method="POST">
+
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input type="text" name="Name" class="form-control custom-input" placeholder="Enter your name" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" name="Email" class="form-control custom-input" placeholder="Enter your email" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" name="Password" class="form-control custom-input" placeholder="Create a password" required>
+        </div>
+
+        <button type="submit" class="btn btn-dark w-100 mt-3 signup-btn">
+          Create Account
+        </button>
+
+      </form>
+
+      <p class="text-center mt-4">
+        Already have an account? 
+        <a href="/login" class="text-decoration-none fw-bold">Login</a>
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+<style>
+    .custom-input {
+  border-radius: 10px;
+  padding: 10px;
+  transition: 0.3s;
+}
+
+.custom-input:focus {
+  border-color: #000;
+  box-shadow: none;
+}
+
+.signup-btn {
+  border-radius: 10px;
+  padding: 10px;
+  transition: 0.3s;
+}
+
+.signup-btn:hover {
+  background-color: #333;
+}
+
+.bg-dark {
+  background: linear-gradient(135deg, #1e1e1e, #000000);
+}
+</style>

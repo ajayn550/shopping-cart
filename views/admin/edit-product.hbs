@@ -1,0 +1,103 @@
+<section class="container mt-5">
+
+  <!-- HEADER -->
+  <div class="mb-4">
+    <h3 class="fw-bold">Edit Product</h3>
+    <p class="text-muted">Update product details below</p>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="card shadow border-0">
+    <div class="card-body p-4">
+
+      <form action="/admin/edit-product/{{product._id}}" method="POST" enctype="multipart/form-data">
+
+        <div class="row">
+
+          <!-- LEFT SIDE -->
+          <div class="col-md-6">
+
+            <div class="mb-3">
+              <label class="form-label">Product Name</label>
+              <input type="text" name="Name" class="form-control"
+                     value="{{product.Name}}" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Category</label>
+              <input type="text" name="Category" class="form-control"
+                     value="{{product.Category}}" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Price</label>
+              <input type="number" name="Price" class="form-control"
+                     value="{{product.Price}}" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea name="Description" class="form-control" rows="4">{{product.Description}}</textarea>
+            </div>
+
+          </div>
+
+          <!-- RIGHT SIDE -->
+          <div class="col-md-6 text-center">
+
+            <label class="form-label d-block">Product Image</label>
+
+            <img src="/product-images/{{product._id}}.png"
+                 id="imgView"
+                 class="edit-product-img mb-3">
+
+            <input type="file" name="Image" class="form-control"
+                   onchange="viewImage(event)">
+
+          </div>
+
+        </div>
+
+        <!-- BUTTON -->
+        <div class="text-end mt-4">
+          <button type="submit" class="btn btn-dark px-4">
+            Update Product
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- IMAGE PREVIEW SCRIPT -->
+<script>
+  function viewImage(event) {
+    document.getElementById('imgView').src = URL.createObjectURL(event.target.files[0]);
+  }
+</script>
+<style>
+    .edit-product-img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  padding: 5px;
+  background: #fff;
+}
+
+.card {
+  border-radius: 14px;
+}
+
+.form-control {
+  border-radius: 8px;
+}
+
+.btn {
+  border-radius: 8px;
+}
+</style>

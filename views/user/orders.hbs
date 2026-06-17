@@ -1,0 +1,101 @@
+<link rel="stylesheet" href="/stylesheets/style.css">
+<section>
+    <div class="container mt-5">
+
+  <h2 class="text-center mb-4 fw-bold">My Orders</h2>
+
+  <div class="card shadow-lg border-0">
+    
+    <div class="card-body">
+
+      <div class="table-responsive">
+        <table class="table align-middle text-center">
+
+          <thead class="table-dark">
+            <tr>
+              <th>Date</th>
+              <th>Address</th>
+              <th>Pincode</th>
+              <th>Mobile</th>
+              <th>Total</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {{#each orders}}
+            <tr class="order-row">
+
+              <td>{{this.date}}</td>
+
+              <td class="text-start">
+                {{this.deliveryDetails.address}}
+              </td>
+
+              <td>{{this.deliveryDetails.pincode}}</td>
+
+              <td>{{this.deliveryDetails.mobile}}</td>
+
+              <td class="fw-bold text-success">
+                ₹{{this.totalAmount}}
+              </td>
+
+              <td>
+                <span class="badge bg-info text-dark px-3 py-2">
+                  {{this.paymentMethod}}
+                </span>
+              </td>
+
+              <td>
+                <span class="badge status-badge 
+                  {{#if (eq this.status 'placed')}}bg-success
+                  {{else if (eq this.status 'pending')}}bg-warning text-dark
+                  {{else}}bg-secondary{{/if}}">
+                  {{this.status}}
+                </span>
+              </td>
+
+              <td>
+                <a href="/view-order-products/{{this._id}}" 
+                   class="btn btn-sm btn-dark px-3">
+                   View
+                </a>
+              </td>
+
+            </tr>
+            {{/each}}
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</section>
+<style>
+    .order-row {
+  transition: all 0.25s ease;
+}
+
+.order-row:hover {
+  background-color: #f8f9fa;
+  transform: scale(1.01);
+}
+
+.card {
+  border-radius: 15px;
+}
+
+h2 {
+  letter-spacing: 1px;
+}
+
+.status-badge {
+  text-transform: capitalize;
+  font-weight: 500;
+}
+</style>

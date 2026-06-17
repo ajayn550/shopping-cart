@@ -1,0 +1,87 @@
+<header>
+    <nav class="navbar navbar-expand-lg admin-navbar shadow-sm">
+  <div class="container">
+
+    <!-- BRAND -->
+    <a class="navbar-brand fw-bold text-white" href="/admin">
+       Admin Panel
+    </a>
+
+    <!-- TOGGLE -->
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- NAV ITEMS -->
+    <div class="collapse navbar-collapse justify-content-end" id="adminNav">
+
+      <ul class="navbar-nav align-items-center">
+
+        <li class="nav-item">
+          <a class="nav-link text-white px-3" href="/admin">
+            Dashboard
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white px-3" href="/admin">
+            Products
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white px-3" href="/admin/orders">
+            Orders
+          </a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white px-3" href="#" role="button" data-bs-toggle="dropdown">
+            Admin
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+            
+            <li>
+              <a class="dropdown-item text-danger" href="/admin/logout">
+                Logout
+              </a>
+            </li>
+          </ul>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+</nav>
+</header>
+<style>
+    .admin-navbar {
+  background: linear-gradient(135deg, #1f1f1f, #000000);
+  padding: 12px 0;
+}
+
+.admin-navbar .nav-link {
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.admin-navbar .nav-link:hover {
+  color: #f8d210 !important;
+}
+
+.navbar-brand {
+  letter-spacing: 1px;
+}
+
+.dropdown-menu {
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.dropdown-item:hover {
+  background-color: #f1f1f1;
+}
+</style>

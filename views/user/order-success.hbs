@@ -1,0 +1,80 @@
+<section class="container mt-5 text-center">
+
+  <div class="card shadow-lg border-0 rounded-4 p-5 success-card">
+
+    <!-- ✅ SUCCESS ICON -->
+    <div class="mb-4">
+      <div class="success-icon mx-auto">
+        ✔
+      </div>
+    </div>
+
+    <!-- 🎉 MESSAGE -->
+    <h2 class="fw-bold text-success mb-3">Order Placed Successfully!</h2>
+
+    <p class="text-muted mb-4">
+      Thank you for shopping with <strong>ShopSphere</strong>  <br>
+      Your order has been confirmed and will be delivered soon.
+    </p>
+
+    <!-- 📦 ORDER INFO -->
+    <div class="mb-4">
+      <p class="mb-1"><strong>Total Paid:</strong> ₹{{totalValue}}</p>
+      <p class="mb-0"><strong>Status:</strong> Processing</p>
+    </div>
+
+    <!-- 🚀 ACTION BUTTONS -->
+    <div class="d-flex justify-content-center gap-3 mt-4">
+
+      <a href="/orders" class="btn btn-outline-dark rounded-pill px-4">
+        View Orders
+      </a>
+
+      <a href="/" class="btn btn-success rounded-pill px-4">
+        Continue Shopping
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+<style>
+
+
+.success-card {
+  max-width: 500px;
+  margin: auto;
+  transition: 0.3s;
+}
+
+.success-card:hover {
+  transform: translateY(-5px);
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  background: #28a745;
+  color: white;
+  font-size: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.btn {
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+</style>
